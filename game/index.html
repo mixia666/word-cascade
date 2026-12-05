@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Cascade — letters rain, words save you</title>
+<style>
+  :root {
+    --ink: #1d2733;
+    --paper: #fdf6e3;
+    --tile: #fffdf6;
+    --tile-edge: #d9c9a3;
+    --gold: #f5b301;
+    --gold-deep: #b97f00;
+    --green: #2e7d32;
+    --red: #c62828;
+    --blue: #1565c0;
+    --accent: #e4572e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  }
+  #app {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 18px 20px 28px;
+    position: relative;
+  }
+  .hud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 18px;
+    border-bottom: 3px solid var(--ink);
+    padding-bottom: 10px;
+  }
+  .game-title {
+    margin: 0;
+    font-size: 30px;
+    letter-spacing: 2px;
+    color: var(--accent);
+  }
+  .hud-item { font-weight: 700; font-size: 17px; }
+  .hud-item.timer { font-variant-numeric: tabular-nums; }
+  .hud-item.timer.low { color: var(--red); }
+  .hud-item.keystone { color: var(--gold-deep); }
+  .board {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 6), 1fr);
+    gap: 8px;
+    margin: 18px auto 12px;
+    max-width: 560px;
+  }
+  .tile {
+    aspect-ratio: 1;
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--tile);
+    border: 2px solid var(--tile-edge);
+    border-bottom-width: 5px;
+    border-radius: 12px;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.06s ease, background 0.12s ease;
+  }
+  .tile:hover { transform: translateY(-2px); }
+  .tile .val {
+    position: absolute;
+    right: 6px;
+    bottom: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #8a7a54;
+  }
+  .tile.keystone {
+    background: #ffe082;
+    border-color: var(--gold);
+    color: #6d4c00;
+  }
+  .tile.selected {
+    background: #ffccbc;
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+  .tile.selected::after {
+    content: attr(data-order);
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    font-size: 13px;
+    color: var(--accent);
+  }
+  .tile.cursor { outline: 3px dashed #90a4ae; outline-offset: 2px; }
+  .wordbar { text-align: center; margin-bottom: 12px; }
+  .word {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 6px;
+    min-height: 40px;
+  }
+  .word.empty { font-size: 17px; letter-spacing: 1px; color: #8a7a54; font-weight: 600; }
+  .message { min-height: 24px; font-size: 17px; font-weight: 700; }
+  .message.good { color: var(--green); }
+  .message.bad { color: var(--red); }
+  .message.cascade { color: var(--gold-deep); }
+  .message.info { color: var(--blue); }
+  .meter { font-size: 15px; color: var(--gold-deep); font-weight: 700; }
+  .controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    font-size: 17px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 2px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.big { font-size: 20px; padding: 12px 26px; }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(253, 246, 227, 0.97);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    gap: 10px;
+    z-index: 5;
+  }
+  .overlay.hidden { display: none; }
+  .overlay-title { font-size: 40px; margin: 0; color: var(--accent); letter-spacing: 2px; }
+  .tagline { font-size: 19px; margin: 4px 0; max-width: 560px; }
+  .howto {
+    text-align: left;
+    background: #fff;
+    border: 2px solid var(--tile-edge);
+    border-radius: 14px;
+    padding: 16px 20px;
+    max-width: 600px;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .howto-row { margin: 7px 0; }
+  .howto-row strong { color: var(--accent); }
+</style>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
